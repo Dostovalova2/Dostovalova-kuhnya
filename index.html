@@ -156,8 +156,8 @@ function parseCSV(text){
    if(ch==='"' && quoted && next==='"'){cell+='"';i++;}
    else if(ch==='"'){quoted=!quoted;}
    else if(ch===delimiter && !quoted){row.push(cell);cell="";}
-   else if((ch==='\\n'||ch==='\\r')&&!quoted){
-     if(ch==='\\r'&&next==='\\n')i++;
+   else if((ch==='\n'||ch==='\r')&&!quoted){
+     if(ch==='\\r'&&next==='\n')i++;
      row.push(cell); if(row.some(v=>v.trim()))rows.push(row);
      row=[];cell="";
    } else cell+=ch;
