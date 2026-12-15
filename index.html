@@ -103,12 +103,13 @@ function render(){
  filters.innerHTML=cats.map(c=>`<button class="filter ${c===selected?'active':''}" data-cat="${c}">${c}</button>`).join("");
  filters.querySelectorAll("button").forEach(b=>b.onclick=()=>{selected=b.dataset.cat;render()});
  const shown=selected==="Все"?menuItems:menuItems.filter(d=>d.category===selected);
- items.innerHTML=shown.map(d=>`<article class="card"><div class="photo">${d.emoji||"🍽️"}</div><div class="info"><h3>${d.name}</h3><div class="desc">${d.description}</div><div class="price">${d.price}</div></div></article>`).join("");
+ items.innerHTML=shown.map(d=>`<article class="card"><div class="photo">${d.image?`<img src="${d.image}" alt="${d.name}" style="width:100%;height:100%;object-fit:cover">`:(d.emoji||"🍽️")}</div><div class="info"><h3>${d.name}</h3><div class="desc">${d.description}</div><div class="price">${d.price}</div></div></article>`).join("");
 }
 render();
 
 // Если подключена опубликованная Google-таблица, загружаем меню из неё.
-// Заголовки столбцов: name, category, description, price, emoji
+// Заголовки таблицы на русском: Название блюда, Категория, Описание, Цена, Фото (ссылка).
+// Также понимаются старые английские заголовки для совместимости.
 async function loadSheetMenu(){
  if(!GOOGLE_SHEETS_CSV_URL) return;
  try{
@@ -117,12 +118,15 @@ async function loadSheetMenu(){
    const csv=await response.text();
    const rows=parseCSV(csv);
    const header=rows.shift().map(x=>x.trim().toLowerCase());
-   const idx=key=>header.indexOf(key);
-   const get=(row,key)=>idx(key)>=0?(row[idx(key)]||"").trim():"";
+   const idx=(...keys)=>header.findIndex(h=>keys.includes(h));
+   const get=(row,...keys)=>{const i=idx(...keys);return i>=0?(row[i]||"").trim():"";};
    const loaded=rows.map(row=>({
-     name:get(row,"name"), category:get(row,"category")||"Другое",
-     description:get(row,"description"), price:get(row,"price"),
-     emoji:get(row,"emoji")||"🍽️"
+     name:get(row,"название блюда","название","name"),
+     category:get(row,"категория","category")||"Другое",
+     description:get(row,"описание","description"),
+     price:get(row,"цена","price"),
+     emoji:get(row,"значок","emoji")||"🍽️",
+     image:get(row,"фото (ссылка)","фото","ссылка на фото","image_url")
    })).filter(x=>x.name);
    if(loaded.length){menuItems=loaded;selected="Все";render();}
  }catch(error){console.warn("Оставлено демонстрационное меню:",error);}
