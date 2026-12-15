@@ -111,7 +111,7 @@ function render(){
  filters.innerHTML=cats.map(c=>`<button class="filter ${c===selected?'active':''}" data-cat="${c}">${c}</button>`).join("");
  filters.querySelectorAll("button").forEach(b=>b.onclick=()=>{selected=b.dataset.cat;render()});
  const shown=selected==="Все"?menuItems:menuItems.filter(d=>d.category===selected);
- items.innerHTML=shown.map(d=>`<article class="card"><div class="photo">${d.image?`<img src="${d.image}" alt="${d.name}" style="width:100%;height:100%;object-fit:cover">`:(d.emoji||"🍽️")}</div><div class="info"><h3>${d.name}</h3><div class="desc">${d.description}</div><div class="price">${d.price}</div></div></article>`).join("");
+ items.innerHTML=shown.map(d=>`<article class="card"><div class="photo">${d.image?`<img src="${d.image}" alt="${d.name}" style="width:100%;height:100%;object-fit:contain;display:block;padding:10px">`:(d.emoji||"🍽️")}</div><div class="info"><h3>${d.name}</h3><div class="desc">${d.description}</div><div class="price">${d.price}</div></div></article>`).join("");
 }
 render();
 
