@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f1e8">
+<title>Кухня Анастасии Достоваловой</title>
+<style>
+:root{--ink:#302820;--muted:#796f64;--cream:#fbf8f2;--paper:#fffdf9;--accent:#8b4b32;--line:#eadfd2;--green:#258b57}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Arial,sans-serif}
+header{padding:18px max(20px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:#fffaf3}
+.logo{font-weight:800;letter-spacing:.04em}.logo span{color:var(--accent)}
+nav a{color:var(--ink);text-decoration:none;margin-left:20px;font-size:14px}
+.hero{max-width:1120px;margin:0 auto;padding:68px 22px 54px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;color:var(--accent);font-size:12px;font-weight:bold}
+h1{font: bold clamp(38px,6vw,66px)/1.04 Georgia,serif;margin:14px 0}
+.hero p{color:var(--muted);max-width:520px;font-size:18px}
+.hero-art{min-height:300px;border-radius:28px;background:linear-gradient(135deg,#e9d8c3,#f8ead8);display:grid;place-items:center;overflow:hidden}
+.hero-art .plate{width:230px;height:230px;border-radius:50%;background:#fffdf8;box-shadow:0 18px 35px #76583a33;display:grid;place-items:center;font-size:100px}
+.btn{display:inline-block;padding:13px 20px;border-radius:999px;background:var(--accent);color:white;text-decoration:none;font-weight:bold;margin:8px 8px 0 0}
+.btn.alt{background:#fff;border:1px solid var(--line);color:var(--ink)}
+section{max-width:1120px;margin:0 auto;padding:28px 22px 60px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
+h2{font: bold 34px Georgia,serif;margin:0}
+.note{color:var(--muted);font-size:14px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 26px}
+.filter{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;cursor:pointer;color:var(--ink)}
+.filter.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.photo{height:185px;display:grid;place-items:center;background:linear-gradient(135deg,#f1e5d7,#e6d3bf);font-size:64px}
+.info{padding:17px}.info h3{margin:0 0 7px;font: bold 22px Georgia,serif}
+.desc{color:var(--muted);font-size:14px;min-height:42px}.price{font-weight:bold;color:var(--accent);margin-top:12px}
+.order{background:#efe5d8;border-radius:24px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.order h2{margin-bottom:8px}.order p{margin:0;color:var(--muted)}
+footer{text-align:center;padding:28px 20px;color:var(--muted);border-top:1px solid var(--line);font-size:13px}
+@media(max-width:760px){header{padding:16px 18px}nav a{margin-left:10px;font-size:12px}.hero{grid-template-columns:1fr;padding-top:42px}.hero-art{min-height:220px}.hero-art .plate{width:170px;height:170px;font-size:75px}.grid{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.order{display:block}}
+@media(max-width:480px){nav a:first-child{display:none}.grid{grid-template-columns:1fr}.photo{height:210px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">КУХНЯ <span>АНАСТАСИИ ДОСТОВАЛОВОЙ</span></div>
+  <nav><a href="#menu">Меню</a><a href="#order">Заказать</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Приготовлено с душой</div>
+      <h1>Вкусно,<br>как дома.</h1>
+      <p>Домашние блюда, выпечка и десерты. Выбирайте любимое в меню и пишите нам удобным способом.</p>
+      <a class="btn" href="#menu">Посмотреть меню</a>
+      <a class="btn alt" href="#order">Связаться</a>
+    </div>
+    <div class="hero-art"><div class="plate">🥧</div></div>
+  </div>
+
+  <section id="menu">
+    <div class="section-head">
+      <div><div class="eyebrow">Выбирайте любимое</div><h2>Наше меню</h2></div>
+      <div class="note">Меню и цены можно обновлять</div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="items"></div>
+  </section>
+
+  <section id="order">
+    <div class="order">
+      <div><h2>Хотите сделать заказ?</h2><p>Напишите нам — уточним наличие, стоимость и время приготовления.</p></div>
+      <div>
+        <a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn alt" id="tg" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Кухня Анастасии Достоваловой · С любовью к каждому заказу</footer>
+<script>
+// КОНТАКТЫ — уже внесены:
+const WHATSAPP = "79059708203";
+const TELEGRAM = "nastya_no11";
+// СЮДА ОДИН РАЗ ВСТАВИТЬ CSV-ссылку на опубликованную Google-таблицу.
+// После этого хозяйка сможет менять меню прямо в таблице, без редактирования сайта.
+const GOOGLE_SHEETS_CSV_URL = "";
+
+// ВРЕМЕННОЕ ДЕМО-МЕНЮ. Позже замените позиции в этом массиве своими блюдами.
+// Для фото укажите прямую ссылку на изображение; пока используются эмодзи-заглушки.
+const dishes = [
+ {name:"Домашний салат",category:"Салаты",description:"Свежий салат — состав уточняется.",price:"от 250 ₽",emoji:"🥗"},
+ {name:"Фирменный пирог",category:"Выпечка",description:"Ароматная домашняя выпечка.",price:"от 500 ₽",emoji:"🥧"},
+ {name:"Домашний десерт",category:"Десерты",description:"Нежный десерт к чаю.",price:"от 300 ₽",emoji:"🍰"},
+ {name:"Горячее блюдо",category:"Горячее",description:"Приготовлено по-домашнему.",price:"от 450 ₽",emoji:"🍲"},
+ {name:"Домашние закуски",category:"Закуски",description:"Вкусное дополнение к столу.",price:"от 200 ₽",emoji:"🧆"},
+ {name:"Сладкая выпечка",category:"Выпечка",description:"Свежая выпечка под заказ.",price:"от 180 ₽",emoji:"🥐"}
+];
+let selected="Все";
+let menuItems = dishes;
+const catsFor = list => ["Все",...new Set(list.map(x=>x.category))];
+const filters=document.getElementById("filters"), items=document.getElementById("items");
+function render(){
+ const cats=catsFor(menuItems);
+ if(!cats.includes(selected)) selected="Все";
+ filters.innerHTML=cats.map(c=>`<button class="filter ${c===selected?'active':''}" data-cat="${c}">${c}</button>`).join("");
+ filters.querySelectorAll("button").forEach(b=>b.onclick=()=>{selected=b.dataset.cat;render()});
+ const shown=selected==="Все"?menuItems:menuItems.filter(d=>d.category===selected);
+ items.innerHTML=shown.map(d=>`<article class="card"><div class="photo">${d.emoji||"🍽️"}</div><div class="info"><h3>${d.name}</h3><div class="desc">${d.description}</div><div class="price">${d.price}</div></div></article>`).join("");
+}
+render();
+
+// Если подключена опубликованная Google-таблица, загружаем меню из неё.
+// Заголовки столбцов: name, category, description, price, emoji
+async function loadSheetMenu(){
+ if(!GOOGLE_SHEETS_CSV_URL) return;
+ try{
+   const response=await fetch(GOOGLE_SHEETS_CSV_URL);
+   if(!response.ok) throw new Error("Не удалось загрузить таблицу");
+   const csv=await response.text();
+   const rows=parseCSV(csv);
+   const header=rows.shift().map(x=>x.trim().toLowerCase());
+   const idx=key=>header.indexOf(key);
+   const get=(row,key)=>idx(key)>=0?(row[idx(key)]||"").trim():"";
+   const loaded=rows.map(row=>({
+     name:get(row,"name"), category:get(row,"category")||"Другое",
+     description:get(row,"description"), price:get(row,"price"),
+     emoji:get(row,"emoji")||"🍽️"
+   })).filter(x=>x.name);
+   if(loaded.length){menuItems=loaded;selected="Все";render();}
+ }catch(error){console.warn("Оставлено демонстрационное меню:",error);}
+}
+function parseCSV(text){
+ const rows=[]; let row=[], cell="", quoted=false;
+ for(let i=0;i<text.length;i++){
+   const ch=text[i], next=text[i+1];
+   if(ch==='"' && quoted && next==='"'){cell+='"';i++;}
+   else if(ch==='"'){quoted=!quoted;}
+   else if(ch===',' && !quoted){row.push(cell);cell="";}
+   else if((ch==='\\n'||ch==='\\r')&&!quoted){
+     if(ch==='\\r'&&next==='\\n')i++;
+     row.push(cell); if(row.some(v=>v.trim()))rows.push(row);
+     row=[];cell="";
+   } else cell+=ch;
+ }
+ row.push(cell);if(row.some(v=>v.trim()))rows.push(row);
+ return rows;
+}
+loadSheetMenu();
+document.getElementById("wa").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Здравствуйте! Хочу узнать о меню и сделать заказ.")}`;
+document.getElementById("tg").href=`https://t.me/${TELEGRAM}`;
+</script>
+</body></html>
