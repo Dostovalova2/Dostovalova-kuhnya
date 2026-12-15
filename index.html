@@ -123,7 +123,7 @@ async function loadSheetMenu(){
  try{
    const response=await fetch(GOOGLE_SHEETS_CSV_URL + "&_=" + Date.now(), {cache:"no-store"});
    if(!response.ok) throw new Error("Не удалось загрузить таблицу");
-   const csv=await response.text();
+   const csv=(await response.text()).replace(/^\\uFEFF/, "");
    const rows=parseCSV(csv);
    const header=rows.shift().map(x=>x.replace(/^\uFEFF/, "").trim().toLowerCase());
    const idx=(...keys)=>header.findIndex(h=>keys.includes(h));
@@ -136,8 +136,16 @@ async function loadSheetMenu(){
      emoji:get(row,"значок","emoji")||"🍽️",
      image:get(row,"фото (ссылка)","фото","ссылка на фото","image_url")
    })).filter(x=>x.name);
-   if(loaded.length){menuItems=loaded;selected="Все";render();}
- }catch(error){console.warn("Оставлено демонстрационное меню:",error);}
+   menuItems=loaded;
+   selected="Все";
+   render();
+   if(!loaded.length) items.innerHTML='<p class="note">В таблице пока нет блюд. Добавьте позицию в Google Таблицу.</p>';
+ }catch(error){
+   console.error("Не удалось загрузить меню из Google Таблицы:",error);
+   menuItems=[];
+   render();
+   items.innerHTML='<p class="note">Не удалось загрузить меню. Проверьте публикацию Google Таблицы в формате CSV.</p>';
+ }
 }
 function parseCSV(text){
  const firstLine=(text.replace(/^\uFEFF/, "").split(/\r?\n/,1)[0]||"");
