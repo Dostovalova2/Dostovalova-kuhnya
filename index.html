@@ -67,7 +67,6 @@ footer{text-align:center;padding:28px 20px;color:#d9c98d;background:var(--forest
   <section id="menu">
     <div class="section-head">
       <div><div class="eyebrow">Выбирайте любимое</div><h2>Наше меню</h2></div>
-      <div class="note">Меню и цены можно обновлять</div>
     </div>
     <div class="filters" id="filters"></div>
     <div class="grid" id="items"></div>
@@ -126,11 +125,11 @@ async function loadSheetMenu(){
    if(!response.ok) throw new Error("Не удалось загрузить таблицу");
    const csv=await response.text();
    const rows=parseCSV(csv);
-   const header=rows.shift().map(x=>x.trim().toLowerCase());
+   const header=rows.shift().map(x=>x.replace(/^\uFEFF/, "").trim().toLowerCase());
    const idx=(...keys)=>header.findIndex(h=>keys.includes(h));
    const get=(row,...keys)=>{const i=idx(...keys);return i>=0?(row[i]||"").trim():"";};
    const loaded=rows.map(row=>({
-     name:get(row,"название блюда","название","name"),
+     name:get(row,"название блюда","наименование блюда","название","блюдо","name"),
      category:get(row,"категория","category")||"Другое",
      description:get(row,"описание","description"),
      price:get(row,"цена","price"),
@@ -141,12 +140,14 @@ async function loadSheetMenu(){
  }catch(error){console.warn("Оставлено демонстрационное меню:",error);}
 }
 function parseCSV(text){
+ const firstLine=(text.replace(/^\uFEFF/, "").split(/\r?\n/,1)[0]||"");
+ const delimiter=(firstLine.split(";").length>firstLine.split(",").length)?";":",";
  const rows=[]; let row=[], cell="", quoted=false;
  for(let i=0;i<text.length;i++){
    const ch=text[i], next=text[i+1];
    if(ch==='"' && quoted && next==='"'){cell+='"';i++;}
    else if(ch==='"'){quoted=!quoted;}
-   else if(ch===',' && !quoted){row.push(cell);cell="";}
+   else if(ch===delimiter && !quoted){row.push(cell);cell="";}
    else if((ch==='\\n'||ch==='\\r')&&!quoted){
      if(ch==='\\r'&&next==='\\n')i++;
      row.push(cell); if(row.some(v=>v.trim()))rows.push(row);
